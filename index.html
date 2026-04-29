@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const style = document.createElement('style');
+    style.textContent = `
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+        .todo-app {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            padding: 24px;
+        }
+        .todo-app h1 {
+            margin: 0 0 16px;
+            font-size: 24px;
+            text-align: center;
+        }
+        .todo-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .todo-form input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .todo-form button {
+            padding: 10px 16px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: background 0.2s;
+        }
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: #6b7280;
+        }
+        .todo-item button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .todo-item button.complete {
+            color: #10b981;
+        }
+        .todo-item button.delete {
+            color: #ef4444;
+        }
+    `;
+    document.head.appendChild(style);
+
+    const app = document.createElement('div');
+    app.className = 'todo-app';
+
+    const title = document.createElement('h1');
+    title.textContent = 'Simple To-Do List';
+    app.appendChild(title);
+
+    const form = document.createElement('form');
+    form.className = 'todo-form';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Add a new task...';
+    input.autocomplete = 'off';
+    form.appendChild(input);
+
+    const addButton = document.createElement('button');
+    addButton.type = 'submit';
+    addButton.textContent = 'Add';
+    form.appendChild(addButton);
+
+    app.appendChild(form);
+
+    const list = document.createElement('ul');
+    list.className = 'todo-list';
+    app.appendChild(list);
+
+    document.body.appendChild(app);
+
+    function createTask(text) {
+        const item = document.createElement('li');
+        item.className = 'todo-item';
+
+        const label = document.createElement('span');
+        label.textContent = text;
+        item.appendChild(label);
+
+        const controls = document.createElement('div');
+
+        const completeBtn = document.createElement('button');
+        completeBtn.type = 'button';
+        completeBtn.className = 'complete';
+        completeBtn.textContent = '✓';
+        completeBtn.title = 'Mark complete';
+        completeBtn.addEventListener('click', () => {
+            item.classList.toggle('completed');
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'delete';
+        deleteBtn.textContent = '✕';
+        deleteBtn.title = 'Delete task';
+        deleteBtn.addEventListener('click', () => {
+            item.remove();
+        });
+
+        controls.appendChild(completeBtn);
+        controls.appendChild(deleteBtn);
+        item.appendChild(controls);
+
+        return item;
+    }
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        list.appendChild(createTask(text));
+        input.value = '';
+        input.focus();
+    });
+});
+    </script>
+</body>
+</html>
